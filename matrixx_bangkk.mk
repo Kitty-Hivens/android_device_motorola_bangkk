@@ -28,7 +28,6 @@ PRODUCT_BUILD_PROP_OVERRIDES += \
     DeviceProduct=bangkk_g
 
 # Device flags
-TARGET_DISABLE_EPPE := true
 TARGET_ENABLE_BLUR := true
 TARGET_DOZE_TAP_PULSE_SUPPORTED := true
 TARGET_DOZE_DOUBLE_TAP_PULSE_SUPPORTED := true
@@ -36,11 +35,18 @@ TARGET_DOZE_PICKUP_PULSE_SUPPORTED := true
 TARGET_DOZE_SIDE_FPS_PULSE_SUPPORTED := true
 TARGET_SUPPORTED_REFRESH_RATES := 60,90,120
 
+TARGET_CUSTOM_UDFPS := true
+
 MATRIXX_MAINTAINER := Kitty-Hivens
 MATRIXX_PROCESSOR := Snapdragon_695_5G
 
 # Matches the Gapps variant currently running on the device
 WITH_GMS := true
+
+# Package set the official 12.4 build shipped; the flags live in the builder
+# environment upstream, so they have to be pinned here.
+WITH_GMS_COMMS_SUITE := true
+WITH_BCR := true
 
 # OTA client, absent from the Matrixx manifest
 PRODUCT_PACKAGES += \
